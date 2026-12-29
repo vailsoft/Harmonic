@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estude escalas, campos harmônicos, tríades e tétrades em todas as tonalidades.">
+  <meta name="theme-color" content="#131b28">
+  <title>Harmonic — Explore a harmonia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="harmony.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Harmonic, início">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Harmonic<span class="brand-dot">.</span>
+      </a>
+      <span class="header-label">Ferramenta de teoria musical</span>
+      <a class="source-link" href="https://github.com/vailsoft/Harmonic" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="status-dot"></span> ESTUDO DE HARMONIA</p>
+        <h1 id="page-title">Descubra o seu<br class="mobile-break"> campo harmônico.</h1>
+        <p class="intro-text">Escolha uma tonalidade, explore os acordes e visualize as notas no piano.</p>
+      </div>
+    </section>
+
+    <section class="controls panel" aria-label="Configuração do campo harmônico">
+      <div class="control">
+        <label for="tonic">Tonalidade</label>
+        <select id="tonic" name="tom"></select>
+      </div>
+      <div class="control">
+        <label for="mode">Escala</label>
+        <select id="mode" name="escala">
+          <option value="major">Maior</option>
+          <option value="minor">Menor natural</option>
+          <option value="harmonicMinor">Menor harmônica</option>
+        </select>
+      </div>
+      <fieldset class="control type-control">
+        <legend>Formação dos acordes</legend>
+        <div class="segmented">
+          <label><input type="radio" name="size" value="3" checked><span>Tríades</span></label>
+          <label><input type="radio" name="size" value="4"><span>Tétrades</span></label>
+        </div>
+      </fieldset>
+      <button class="copy-button" id="copy" type="button"> <span aria-hidden="true" class="copy-icon"></span> Copiar campo</button>
+    </section>
+    <p id="copy-status" class="status-message" role="status"></p>
+
+    <section class="panel scale-panel" aria-labelledby="scale-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">ESCALA</p>
+          <h2 id="scale-title">C maior</h2>
+        </div>
+        <span class="section-note">7 notas</span>
+      </div>
+      <div id="scale-notes" class="scale-notes"></div>
+    </section>
+
+    <section class="chord-section" aria-labelledby="chord-title">
+      <div class="section-heading chords-heading">
+        <div><h2 id="chord-title">Acordes do campo</h2><p>Selecione um grau para ver sua formação.</p></div>
+        <span id="chord-count" class="section-note">7 tríades</span>
+      </div>
+      <div id="chord-grid" class="chord-grid" role="group" aria-label="Graus do campo harmônico"></div>
+    </section>
+
+    <section class="panel detail-panel" aria-labelledby="detail-title">
+      <div class="detail-info" id="chord-detail" aria-live="polite">
+        <p class="section-kicker">ACORDE SELECIONADO</p>
+        <div class="detail-heading"><h2 id="detail-title">C</h2><span id="detail-degree" class="degree-tag">I · Tônica</span></div>
+        <p id="detail-quality" class="detail-quality">Maior</p>
+        <h3>Notas do acorde</h3>
+        <div id="detail-notes" class="detail-notes"></div>
+      </div>
+      <div class="piano-area">
+        <div class="piano-heading"><h3>Visualização no piano</h3><span>Uma oitava</span></div>
+        <div id="piano" class="piano" role="img" aria-label="Notas do acorde no piano"></div>
+        <div class="piano-legend"><span><i class="root-swatch"></i> Fundamental</span><span><i class="note-swatch"></i> Demais notas do acorde</span></div>
+      </div>
+    </section>
+
+    <details class="theory">
+      <summary>Como os acordes são formados?</summary>
+      <p>Um campo harmônico reúne os acordes construídos sobre cada grau de uma escala. Nas tríades, empilhamos a fundamental, a terça e a quinta. Nas tétrades, acrescentamos a sétima.</p>
+      <p>Os algarismos romanos indicam os graus: maiúsculos para acordes maiores ou aumentados, minúsculos para menores ou diminutos. Os símbolos °, ø7 e + representam, respectivamente, diminuto, meio-diminuto com sétima e aumentado.</p>
+      <p>As notas respeitam a grafia da tonalidade escolhida; por isso, a mesma tecla do piano pode ter nomes diferentes (como D♭ e C♯).</p>
+    </details>
+    <noscript><p class="noscript">Ative o JavaScript no navegador para utilizar o Harmonic.</p></noscript>
+  </main>
+  <footer class="site-footer"><span>Harmonic · por vailsoft</span><span>Feito para aprender, explorar e praticar.</span></footer>
+</body>
+</html>
